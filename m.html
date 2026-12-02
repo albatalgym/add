@@ -44,9 +44,14 @@ header .em{margin-inline-end:auto;color:var(--mu);direction:ltr}
 .stats b{display:block;font-size:26px;margin-top:4px}.mu{color:var(--mu)}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .bar h2{margin:0;margin-inline-end:auto}.bar input{width:200px;margin:0}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
-th,td{padding:11px 10px;text-align:start;border-bottom:1px solid var(--ln);white-space:nowrap}
-th{color:var(--mu);font-weight:600;font-size:13px}
+.tw{width:100%;overflow-x:auto;border:1px solid var(--ln);border-radius:13px;background:var(--card);scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:14px 15px;text-align:start;border-bottom:1px solid var(--ln);white-space:nowrap;vertical-align:middle}
+th{position:sticky;top:0;background:var(--bg);color:var(--mu);font-weight:700;font-size:12px;letter-spacing:.1px;z-index:1}
+tbody tr{transition:background .16s ease}tbody tr:hover{background:color-mix(in srgb,var(--br) 6%,var(--card))}tbody tr:last-child td{border-bottom:0}td{color:var(--tx)}
+td .ic{font-size:12px;min-height:31px}table td:first-child,table th:first-child{padding-inline-start:18px}table td:last-child,table th:last-child{padding-inline-end:18px}
+.card>.tw{border:0;border-radius:0}.card>.tw table{min-width:620px}
+@media(max-width:600px){th,td{padding:11px 12px;font-size:13px}table{font-size:13px}.card{padding:14px}.tw{border-radius:11px}}
 .ic{border:1px solid var(--ln);background:transparent;border-radius:8px;padding:5px 10px;cursor:pointer;margin-inline-start:4px}.ic.d{color:var(--er)}
 .tg{padding:2px 10px;border-radius:99px;background:#e4f4ea;color:#0b6b36;font-size:13px}.tg.x{background:var(--eb);color:var(--er)}
 .low{color:var(--er);font-weight:700}
@@ -218,7 +223,7 @@ const NAV_SVG={
  expenses:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="m15 14 2 2 3-4"/>',
  facilities:'<path d="M3 21V7l9-4 9 4v14M3 21h18M8 21v-7h8v7"/><path d="M7 9h2m6 0h2"/>',
  reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 6-3 6 5 6-6"/>',
- settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9z"/>'
+ settings:'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/><path d="M19 3v4h-4"/>'
 };
 const navLink=([k,t])=>`<a href="#${k}" data-k="${k}"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_SVG[k]}</svg></span><span class="nav-label">${t}</span></a>`;
 function boot(u){
