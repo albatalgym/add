@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة المنشأة الرياضية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f0;--card:#fff;--tx:#16231b;--mu:#62736a;--ln:#dce4df;--br:#0b8a45;--bd:#075f2f;--er:#b42331;--eb:#fdecee;--ring:rgba(11,138,69,.28)}
+[data-t=dark]{--bg:#0f1713;--card:#17211b;--tx:#e8f1ec;--mu:#93a69b;--ln:#2a382f;--br:#17a85a;--bd:#0f8546;--er:#ff8a93;--eb:#3a1c20;--ring:rgba(23,168,90,.35)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:400 15px "IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
+h2,h3{margin:0 0 12px}
+#load{min-height:100vh;display:grid;place-items:center;color:var(--mu)}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#0a7a3d,#075f2f 40%,var(--bg) 40%)}
+.gc{width:100%;max-width:400px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:28px;box-shadow:0 18px 50px rgba(6,40,20,.2)}
+.gc h1{font-size:22px;margin:0 0 4px}.err{color:var(--er);min-height:22px;margin:0 0 8px;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select{display:block;width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--card)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--ring);border-color:var(--br)}
+.btn{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--br);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--bd)}.btn:disabled{opacity:.6;cursor:progress}
+.btn.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}.btn.s:hover{background:var(--bg)}
+#app{display:flex;min-height:100vh}
+.side{width:230px;background:var(--card);border-inline-end:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;height:100vh}
+.lg{font-weight:700;color:var(--br);padding:6px 10px 18px;font-size:17px}
+#nav a{display:block;padding:11px 12px;border-radius:10px;margin-bottom:4px;color:var(--mu);font-weight:500}
+#nav a.on{background:var(--br);color:#fff}
+main{flex:1;min-width:0;padding:0 22px 40px}
+header{display:flex;align-items:center;gap:10px;height:64px;border-bottom:1px solid var(--ln);margin-bottom:20px}
+header .em{margin-inline-end:auto;color:var(--mu);direction:ltr}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stats b{display:block;font-size:26px;margin-top:4px}.mu{color:var(--mu)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{margin:0;margin-inline-end:auto}.bar input{width:200px;margin:0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:11px 10px;text-align:start;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:13px}
+.ic{border:1px solid var(--ln);background:transparent;border-radius:8px;padding:5px 10px;cursor:pointer;margin-inline-start:4px}.ic.d{color:var(--er)}
+.tg{padding:2px 10px;border-radius:99px;background:#e4f4ea;color:#0b6b36;font-size:13px}.tg.x{background:var(--eb);color:var(--er)}
+.low{color:var(--er);font-weight:700}
+dialog{border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--tx);width:min(440px,94vw);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.45)}.ac{display:flex;gap:10px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.days{display:flex;align-items:flex-end;gap:10px;height:170px}
+.days div{flex:1;text-align:center;font-size:12px;color:var(--mu);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.days i{display:block;background:var(--br);border-radius:6px 6px 0 0;min-height:2px;margin:4px 0}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#16231b;color:#fff;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}#toast.bad{background:#b42331}
+@media(max-width:800px){#app{display:block}.side{position:static;width:auto;height:auto;border:0;border-bottom:1px solid var(--ln)}#nav{display:flex;overflow-x:auto;gap:4px}#nav a{white-space:nowrap;margin:0}main{padding:0 14px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load">جاري التحميل…</div>
+
+<div id="gate" hidden>
+  <form class="gc" id="lf" novalidate>
+    <h1>تسجيل الدخول</h1>
+    <p class="mu" style="margin:0 0 18px">نظام إدارة المنشأة الرياضية — للفريق الداخلي فقط.</p>
+    <p class="err" id="ge" role="alert"></p>
+    <label>البريد الإلكتروني<input id="em" type="email" dir="ltr" autocomplete="username" required></label>
+    <label>كلمة المرور<input id="pw" type="password" dir="ltr" autocomplete="current-password" required></label>
+    <button class="btn" id="lb" style="width:100%">تسجيل الدخول</button>
+  </form>
+</div>
+
+<div id="app" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getDatabase,ref,get,update,push,increment,query,orderByChild,orderByKey,equalTo,limitToLast} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+/* ===== الإعدادات ===== */
+const cfg={
+  apiKey:"AIzaSyDEGpGRk35yugLkiq29Q_lefdvWZX6pWJk",
+  authDomain:"albatal-45e05.firebaseapp.com",
+  // تحقق من هذا الرابط في Console ← Realtime Database (يختلف إن كانت القاعدة في منطقة أخرى)
+  databaseURL:"https://albatal-45e05-default-rtdb.firebaseio.com",
+  projectId:"albatal-45e05",
+  storageBucket:"albatal-45e05.firebasestorage.app",
+  messagingSenderId:"187553325632",
+  appId:"1:187553325632:web:a2572f2afcb12c88d035a5"
+};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+
+/* ===== أدوات ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>Number(v)||0,fmt=n=>num(n).toLocaleString("en-US",{maximumFractionDigits:2});
+const today=()=>new Date().toLocaleDateString("sv");
+const LOAD='<p class="mu">جاري التحميل…</p>',JOBS=["مدرب","موظف","محاسب","مدير"];
+const C={};let gen=0;
+const load=async(p,force)=>C[p]&&!force?C[p]:(C[p]=(await get(ref(db,p))).val()||{});
+const toast=(m,bad)=>{const t=$("#toast");t.textContent=m;t.className="on"+(bad?" bad":"");clearTimeout(toast.h);toast.h=setTimeout(()=>t.className="",3200)};
+const denied=e=>/permission/i.test(e&&e.message);
+const audit=(act,path,name)=>({["audit/"+push(ref(db,"audit")).key]:{by:auth.currentUser.email,act,path,name:name||"",ts:Date.now()}});
+
+const t0=(()=>{try{return localStorage.t}catch{}})();
+document.documentElement.dataset.t=t0||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+
+/* ===== بوابة الدخول: لا يظهر أي شيء من النظام قبل تسجيل الدخول والتحقق من الصلاحية ===== */
+function showGate(m){
+  for(const k in C)delete C[k];
+  $("#load").hidden=true;$("#app").hidden=true;$("#app").innerHTML="";$("#gate").hidden=false;
+  if(m)$("#ge").textContent=m;
+}
+onAuthStateChanged(auth,async u=>{
+  if(!u){showGate();return}
+  try{await get(ref(db,"meta/access"))}
+  catch(e){await signOut(auth);showGate(denied(e)?"هذا الحساب غير مصرّح له بدخول النظام.":"تعذّر الاتصال بقاعدة البيانات. تحقق من الإنترنت ومن databaseURL.");return}
+  boot(u);
+});
+$("#lf").onsubmit=async e=>{
+  e.preventDefault();const b=$("#lb");$("#ge").textContent="";
+  const em=$("#em").value.trim(),pw=$("#pw").value;
+  if(!em||!pw){$("#ge").textContent="أدخل البريد الإلكتروني وكلمة المرور.";return}
+  b.disabled=true;
+  try{await signInWithEmailAndPassword(auth,em,pw)}
+  catch(x){$("#ge").textContent=/credential|password|user-not-found/.test(x.code)?"البريد الإلكتروني أو كلمة المرور غير صحيحة.":x.code==="auth/too-many-requests"?"محاولات كثيرة. انتظر قليلاً.":x.code==="auth/network-request-failed"?"تعذّر الاتصال بالإنترنت.":x.code==="auth/operation-not-allowed"?"فعّل Email/Password في Firebase Authentication.":"تعذّر تسجيل الدخول: "+x.code}
+  b.disabled=false;
+};
+
+/* ===== الهيكل ===== */
+const NAV=[["dash","لوحة التحكم"],["sales","المبيعات"],["products","المنتجات"],["sports","الرياضات"],["staff","الموظفون والمدربون"]];
+function boot(u){
+  $("#load").hidden=true;$("#gate").hidden=true;$("#app").hidden=false;
+  $("#app").innerHTML=`<aside class="side"><div class="lg">إدارة المنشأة الرياضية</div><nav id="nav">${NAV.map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}</a>`).join("")}</nav></aside><main><header><span class="em">${esc(u.email)}</span><button class="btn s" id="th">الوضع الداكن / الفاتح</button><button class="btn s" id="lo">خروج</button></header><div id="view"></div></main>`;
+  $("#th").onclick=()=>{const n=document.documentElement.dataset.t==="dark"?"light":"dark";document.documentElement.dataset.t=n;try{localStorage.t=n}catch{}};
+  $("#lo").onclick=()=>signOut(auth);
+  route();
+}
+addEventListener("hashchange",()=>{if(!$("#app").hidden)route()});
+async function route(){
+  const k=location.hash.slice(1)||"dash";gen++;
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
+  $("#view").innerHTML=LOAD;
+  const P={dash,sales,products:()=>crud("products"),sports:()=>crud("sports"),staff:()=>crud("staff")};
+  try{await (P[k]||dash)()}catch(e){$("#view").innerHTML='<p class="mu">تعذّر تحميل البيانات. '+(denied(e)?"لا توجد صلاحية.":"تحقق من الاتصال.")+"</p>"}
+}
+
+/* ===== لوحة التحكم: تقرأ إحصائيات مجمّعة (7 وثائق) بدل كل المبيعات ===== */
+async function dash(){
+  const my=gen,d=today();
+  const [dl,pr,sp,st]=await Promise.all([get(query(ref(db,"stats/daily"),orderByKey(),limitToLast(7))).then(s=>s.val()||{}),load("products"),load("sports"),load("staff")]);
+  if(my!==gen)return;
+  const t=dl[d]||{},low=Object.values(pr).filter(p=>p.active!==0&&num(p.stock)<=num(p.min));
+  const days=Object.keys(dl).sort(),mx=Math.max(1,...days.map(k=>num(dl[k].revenue)));
+  $("#view").innerHTML=`<h2>لوحة التحكم</h2><div class="stats">${[["مبيعات اليوم",fmt(t.revenue)],["صافي ربح اليوم",fmt(t.profit)],["قطع مباعة اليوم",fmt(t.qty)],["عدد المنتجات",fmt(Object.keys(pr).length)],["منتجات منخفضة المخزون",fmt(low.length)],["الرياضات",fmt(Object.keys(sp).length)],["الموظفون والمدربون",fmt(Object.keys(st).length)]].map(([a,b])=>`<div class="card"><span class="mu">${a}</span><b>${b}</b></div>`).join("")}</div>
+  <div class="card"><h3>المبيعات آخر 7 أيام</h3>${days.length?`<div class="days">${days.map(k=>`<div><span>${fmt(dl[k].revenue)}</span><i style="height:${Math.round(num(dl[k].revenue)/mx*110)}px"></i>${k.slice(5)}</div>`).join("")}</div>`:'<p class="mu">لا توجد مبيعات مسجلة بعد.</p>'}</div>
+  ${low.length?`<div class="card" style="margin-top:14px"><h3>تنبيه المخزون</h3>${low.map(p=>`<div>${esc(p.name)} — المتبقي ${fmt(p.stock)} (الحد الأدنى ${fmt(p.min)})</div>`).join("")}</div>`:""}`;
+}
+
+/* ===== جداول الإدارة العامة (رياضات / موظفون / منتجات) ===== */
+// الحقل: [المفتاح, العنوان, النوع, مطلوب]
+const MODS={
+  sports:{t:"الرياضات",f:[["name","اسم الرياضة","text",1],["active","الحالة","act"]]},
+  staff:{t:"الموظفون والمدربون",f:[["name","الاسم","text",1],["phone","الهاتف","text"],["job","الوظيفة","job"],["sportId","الرياضة","sport"],["salary","الراتب","num"],["active","الحالة","act"]]},
+  products:{t:"المنتجات والمخزون",f:[["name","اسم المنتج","text",1],["sportId","الرياضة","sport"],["buy","سعر الشراء","num"],["sell","سعر البيع","num"],["stock","الكمية","num"],["min","الحد الأدنى","num"],["active","الحالة","act"]]}
+};
+const cell=(v,t,sp)=>t==="act"?`<span class="tg${v===0?" x":""}">${v===0?"معطّل":"مفعّل"}</span>`:t==="sport"?esc(sp[v]?.name||"—"):t==="num"?fmt(v):esc(v||"—");
+
+async function crud(m){
+  const my=gen,M=MODS[m],[,sp]=await Promise.all([load(m),load("sports")]);
+  if(my!==gen)return;
+  $("#view").innerHTML=`<div class="bar"><h2>${M.t}</h2><input id="q" placeholder="بحث بالاسم…" aria-label="بحث"><button class="btn" id="add">+ إضافة</button></div><div class="card"><div class="tw"><table><thead><tr>${M.f.map(f=>`<th>${f[1]}</th>`).join("")}<th></th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+  const draw=()=>{
+    const q=$("#q").value.trim().toLowerCase(),rows=Object.entries(C[m]).filter(([,r])=>!q||String(r.name).toLowerCase().includes(q));
+    $("#tb").innerHTML=rows.map(([id,r])=>`<tr>${M.f.map(([k,,t])=>`<td${m==="products"&&k==="stock"&&num(r.stock)<=num(r.min)?' class="low"':""}>${cell(r[k],t,sp)}</td>`).join("")}<td><button class="ic" data-e="${esc(id)}">تعديل</button><button class="ic d" data-d="${esc(id)}">حذف</button></td></tr>`).join("")||`<tr><td colspan="9" class="mu">لا توجد بيانات بعد. اضغط «إضافة» للبدء.</td></tr>`;
+  };
+  draw();$("#q").oninput=draw;$("#add").onclick=()=>openForm(m,null,draw);
+  $("#tb").onclick=async e=>{
+    const ed=e.target.dataset.e,dd=e.target.dataset.d;
+    if(ed)return openForm(m,ed,draw);
+    if(dd&&confirm("حذف هذا السجل نهائياً؟")){
+      try{await update(ref(db),{[`${m}/${dd}`]:null,...audit("delete",`${m}/${dd}`,C[m][dd].name)});delete C[m][dd];draw();toast("تم الحذف")}
+      catch(x){toast(denied(x)?"لا توجد صلاحية":"تعذّر الحذف",1)}
+    }
+  };
+}
+async function openForm(m,id,done){
+  const M=MODS[m],r=id?C[m][id]:{},sp=await load("sports"),dl=$("#dlg");
+  const rows=M.f.map(([k,l,t,rq])=>{
+    const o=t==="sport"?[["","—"],...Object.entries(sp).map(([i,s])=>[i,s.name])]:t==="act"?[[1,"مفعّل"],[0,"معطّل"]]:t==="job"?JOBS.map(j=>[j,j]):null;
+    const v=r[k]??(t==="act"?1:"");
+    return `<label>${l}${o?`<select name="${k}">${o.map(([a,b])=>`<option value="${esc(a)}"${String(v)===String(a)?" selected":""}>${esc(b)}</option>`).join("")}</select>`:`<input name="${k}" ${t==="num"?'type="number" min="0" step="any"':'type="text" maxlength="80"'} value="${esc(v)}"${rq?" required":""}>`}</label>`;
+  }).join("");
+  dl.innerHTML=`<form id="df"><h3>${id?"تعديل":"إضافة"} — ${M.t}</h3>${rows}<div class="ac"><button class="btn">حفظ</button><button type="button" class="btn s" id="dx">إلغاء</button></div></form>`;
+  dl.showModal();$("#dx").onclick=()=>dl.close();
+  $("#df").onsubmit=async e=>{
+    e.preventDefault();const fd=new FormData(e.target),rec={};
+    for(const [k,l,t,rq] of M.f){
+      let v=fd.get(k);
+      if(t==="num"||t==="act"){v=Number(v||0);if(!isFinite(v)||v<0)return toast(l+": قيمة غير صحيحة",1)}
+      else{v=String(v||"").trim();if(rq&&!v)return toast(l+" مطلوب",1)}
+      rec[k]=v;
+    }
+    const key=id||push(ref(db,m)).key,u={...audit(id?"edit":"add",`${m}/${key}`,rec.name)};
+    for(const k in rec)u[`${m}/${key}/${k}`]=rec[k];
+    if(!id)u[`${m}/${key}/created`]=Date.now();
+    const b=e.submitter;b.disabled=true;
+    try{await update(ref(db),u);C[m][key]={...(C[m][key]||{}),...rec};dl.close();done();toast("تم الحفظ")}
+    catch(x){toast(denied(x)?"لا توجد صلاحية":"تعذّر الحفظ، تحقق من الاتصال",1)}
+    b.disabled=false;
+  };
+}
+
+/* ===== المبيعات: عملية واحدة ذرّية تخصم المخزون وتسجل البيع والإحصائيات والسجل ===== */
+async function sales(){
+  const my=gen,[pr,sp,st]=await Promise.all([load("products"),load("sports"),load("staff")]);
+  if(my!==gen)return;
+  const act=o=>Object.entries(o).filter(([,r])=>r.active!==0),opt=([i,r])=>`<option value="${esc(i)}">${esc(r.name)}</option>`;
+  $("#view").innerHTML=`<h2>تسجيل بيع</h2><div class="card"><form id="sf" class="fg">
+  <label>الرياضة<select id="ss"><option value="">كل الرياضات</option>${act(sp).map(opt).join("")}</select></label>
+  <label>المنتج<select id="sp"></select></label>
+  <label>الكمية<input id="sq" type="number" min="1" step="1" value="1"></label>
+  <label>الموظف المسؤول<select id="sst"><option value="">اختر…</option>${act(st).map(opt).join("")}</select></label>
+  <label>طريقة الدفع<select id="sm"><option>نقدي</option><option>بطاقة</option><option>تحويل</option></select></label>
+  <label>&nbsp;<button class="btn" id="sb" style="width:100%;margin-top:6px">حفظ عملية البيع</button></label></form><p id="si" class="mu"></p></div>
+  <h3 style="margin-top:18px">مبيعات اليوم</h3><div class="card"><div class="tw" id="sl"></div></div>`;
+  const info=()=>{const p=C.products[$("#sp").value],q=parseInt($("#sq").value,10)||0;$("#si").textContent=p?`المتاح: ${fmt(p.stock)} — السعر: ${fmt(p.sell)} — الإجمالي: ${fmt(q*num(p.sell))}`:""};
+  const fill=()=>{const s=$("#ss").value;$("#sp").innerHTML=act(C.products).filter(([,p])=>!s||p.sportId===s).map(opt).join("")||'<option value="">لا توجد منتجات</option>';info()};
+  const lst=async()=>{
+    const s=await get(query(ref(db,"sales"),orderByChild("day"),equalTo(today()))),r=Object.values(s.val()||{}).sort((a,b)=>b.ts-a.ts);
+    $("#sl").innerHTML=r.length?`<table><thead><tr><th>الوقت</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>الموظف</th><th>الدفع</th></tr></thead><tbody>${r.map(x=>`<tr><td>${new Date(x.ts).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</td><td>${esc(x.name)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.qty*x.price)}</td><td>${esc(x.staffName)}</td><td>${esc(x.method)}</td></tr>`).join("")}</tbody></table>`:'<p class="mu">لا توجد مبيعات اليوم بعد.</p>';
+  };
+  fill();lst();$("#ss").onchange=fill;$("#sp").onchange=info;$("#sq").oninput=info;
+  $("#sf").onsubmit=async e=>{
+    e.preventDefault();
+    const id=$("#sp").value,p=C.products[id],q=parseInt($("#sq").value,10),stf=$("#sst").value;
+    if(!p||!(q>0))return toast("اختر المنتج وأدخل كمية صحيحة",1);
+    if(!stf)return toast("اختر الموظف المسؤول عن البيع",1);
+    if(q>num(p.stock))return toast("الكمية أكبر من المتاح ("+fmt(p.stock)+")",1);
+    const b=$("#sb");b.disabled=true;
+    const key=push(ref(db,"sales")).key,d=today(),rev=q*num(p.sell),prf=q*(num(p.sell)-num(p.buy)),sid=$("#ss").value||p.sportId||"none";
+    const u={
+      [`products/${id}/stock`]:increment(-q),
+      [`sales/${key}`]:{pid:id,name:p.name,qty:q,price:num(p.sell),cost:num(p.buy),sport:sid,staff:stf,staffName:C.staff[stf].name,method:$("#sm").value,day:d,ts:Date.now(),by:auth.currentUser.email},
+      ...audit("sale",`sales/${key}`,p.name)
+    };
+    for(const base of [`stats/daily/${d}`,`stats/sport/${sid}/${d}`,`stats/staff/${stf}/${d}`]){u[base+"/revenue"]=increment(rev);u[base+"/profit"]=increment(prf);u[base+"/qty"]=increment(q)}
+    try{await update(ref(db),u);p.stock=num(p.stock)-q;$("#sq").value=1;info();lst();toast("تم حفظ عملية البيع")}
+    catch(x){toast(denied(x)?"رُفضت العملية: المخزون غير كافٍ أو لا توجد صلاحية":"تعذّر الحفظ، تحقق من الاتصال",1);await load("products",true);fill()}
+    b.disabled=false;
+  };
+}
+</script>
+</body>
+</html>
