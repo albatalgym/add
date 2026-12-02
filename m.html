@@ -25,8 +25,17 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--ring);bord
 #app{display:flex;min-height:100vh}
 .side{width:230px;background:var(--card);border-inline-end:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;height:100vh}
 .lg{font-weight:700;color:var(--br);padding:6px 10px 18px;font-size:17px}
-#nav a{display:block;padding:11px 12px;border-radius:10px;margin-bottom:4px;color:var(--mu);font-weight:500}
-#nav a.on{background:var(--br);color:#fff}
+#nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;margin-bottom:5px;color:var(--mu);font-weight:600;transition:background .18s,color .18s,transform .18s}
+#nav a:hover{background:var(--bg);color:var(--br);transform:translateX(-2px)}
+#nav a.on{background:linear-gradient(110deg,var(--br),var(--bd));color:#fff;box-shadow:0 5px 14px rgba(11,138,69,.18)}
+#nav .nav-ico{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center}
+#nav .nav-ico svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav .nav-label{flex:1}
+.side{z-index:20;flex:0 0 250px;overflow-y:auto;box-shadow:2px 0 18px rgba(10,40,20,.035)}
+.side .lg{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln);margin-bottom:12px;padding:8px 10px 20px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#14a85a,#075f2f);display:grid;place-items:center;color:white;box-shadow:0 6px 16px rgba(11,138,69,.22)}
+.brand-mark svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav .nav-section{font-size:11px;color:var(--mu);padding:14px 12px 6px;font-weight:700}
 main{flex:1;min-width:0;padding:0 22px 40px}
 header{display:flex;align-items:center;gap:10px;height:64px;border-bottom:1px solid var(--ln);margin-bottom:20px}
 header .em{margin-inline-end:auto;color:var(--mu);direction:ltr}
@@ -59,7 +68,10 @@ dialog::backdrop{background:rgba(5,20,12,.62);backdrop-filter:blur(4px)}
 .chart-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:14px;margin:14px 0}.chart-card{min-width:0;overflow:hidden}.chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.chart-head h3{margin:0 0 4px}.chart-pill{font-size:11px;color:var(--br);background:var(--bg);border:1px solid var(--ln);border-radius:30px;padding:5px 10px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mu);font-size:12px;margin-top:8px}.legend span{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px}.lg-rev{background:#0b8a45}.lg-profit{background:#2196d2}.lg-danger{background:#e05b62}.chart-svg{display:block;width:100%;height:auto;overflow:visible}.chart-svg text{font-family:"IBM Plex Sans Arabic",sans-serif;fill:var(--mu);font-size:11px}.chart-svg .gridline{stroke:var(--ln);stroke-width:1;stroke-dasharray:3 4}.donut-wrap{display:flex;justify-content:center;align-items:center;min-height:185px}.donut{width:150px;height:150px;border-radius:50%;position:relative;background:conic-gradient(#0b8a45 0 var(--good),#e05b62 var(--good) 100%);display:grid;place-items:center}.donut:after{content:"";position:absolute;inset:19px;border-radius:50%;background:var(--card)}.donut-label{position:relative;z-index:1;text-align:center;font-weight:700;font-size:21px}.donut-label small{display:block;font-size:11px;color:var(--mu);font-weight:400}
 @media(max-width:900px){.chart-grid{grid-template-columns:1fr}header{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 0}.wa-head{display:flex;order:3;width:100%}.wa-head input{flex:1;max-width:240px}}
 
-@media(max-width:800px){#app{display:block}.side{position:static;width:auto;height:auto;border:0;border-bottom:1px solid var(--ln)}#nav{display:flex;overflow-x:auto;gap:4px}#nav a{white-space:nowrap;margin:0}main{padding:0 14px 40px}}
+
+#sideBackdrop{display:none}
+@media(max-width:800px){#app{display:flex}.side{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(290px,84vw);height:100dvh;flex:0 0 auto;overflow-y:auto;transform:translateX(110%);transition:transform .24s ease;border-inline-start:1px solid var(--ln);box-shadow:-14px 0 40px rgba(0,0,0,.18)}.side.open{transform:translateX(0)}#sideBackdrop.show{display:block;position:fixed;inset:0;z-index:40;background:rgba(5,18,11,.48);backdrop-filter:blur(2px)}#nav{display:block;overflow:visible}#nav a{white-space:normal;margin:0 0 5px}main{width:100%;min-width:0;padding:0 14px 40px}#menuToggle{display:inline-flex!important;align-items:center;gap:8px}.side .lg{margin-top:6px}}
+@media(min-width:801px){.side{position:sticky;top:0;align-self:flex-start;height:100vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js" referrerpolicy="no-referrer"></script>
@@ -195,12 +207,28 @@ $("#lf").onsubmit=async e=>{
 
 /* ===== الهيكل ===== */
 const NAV=[["dash","لوحة التحكم"],["sports","الرياضات"],["sales","المبيعات"],["products","المنتجات والمخزون"],["staff","الموظفون والمدربون"],["attendance","حضور الموظفين"],["payroll","الرواتب"],["expenses","المصروفات"],["facilities","المرافق والحجوزات"],["reports","التقارير"],["settings","الإعدادات"]];
+const NAV_SVG={
+ dash:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/>',
+ sports:'<path d="M12 3 4.5 7v10L12 21l7.5-4V7z"/><path d="m4.5 7 7.5 4 7.5-4M12 11v10M8 5l8 4"/>',
+ sales:'<path d="M4 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+ products:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4.3 7.7 7.7 4.4 7.7-4.4M12 12v9"/>',
+ staff:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1z"/><path d="M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1h-4"/>',
+ attendance:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18l-7 5-3-2-3 3"/>',
+ payroll:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 15h4M16 15h1"/><path d="M7 5V3h10v2"/>',
+ expenses:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="m15 14 2 2 3-4"/>',
+ facilities:'<path d="M3 21V7l9-4 9 4v14M3 21h18M8 21v-7h8v7"/><path d="M7 9h2m6 0h2"/>',
+ reports:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 6-3 6 5 6-6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4L7.5 15a8 8 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.2a8 8 0 0 1-.1 1.9z"/>'
+};
+const navLink=([k,t])=>`<a href="#${k}" data-k="${k}"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_SVG[k]}</svg></span><span class="nav-label">${t}</span></a>`;
 function boot(u){
   $("#load").hidden=true;$("#gate").hidden=true;$("#app").hidden=false;
-  $("#app").innerHTML=`<aside class="side"><div class="lg">إدارة المنشأة الرياضية</div><nav id="nav">${NAV.map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}</a>`).join("")}</nav></aside><main><header><button class="btn s" id="menuToggle" style="display:none">☰ القائمة</button><span class="em">${esc(u.email)}</span><label class="wa-head">واتساب التقارير<input id="waTarget" type="tel" inputmode="tel" placeholder="+9665XXXXXXXX" value="${esc((()=>{try{return localStorage.getItem("waTarget")||""}catch{return ""}})())}" aria-label="رقم واتساب التقارير"></label><button class="btn s" id="th">الوضع الداكن / الفاتح</button><button class="btn s" id="lo">خروج</button></header><div id="view"></div></main>`;
+  $("#app").innerHTML=`<aside class="side"><div class="lg"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18M7 5v14m10-14v14M3 12h18"/></svg></span><span>جيم البطل<br><small class="mu">نظام الإدارة</small></span></div><nav id="nav">${NAV.map(navLink).join("")}</nav></aside><div id="sideBackdrop"></div><main><header><button class="btn s" id="menuToggle" style="display:none">☰ القائمة</button><span class="em">${esc(u.email)}</span><label class="wa-head">واتساب التقارير<input id="waTarget" type="tel" inputmode="tel" placeholder="+9665XXXXXXXX" value="${esc((()=>{try{return localStorage.getItem("waTarget")||""}catch{return ""}})())}" aria-label="رقم واتساب التقارير"></label><button class="btn s" id="th">الوضع الداكن / الفاتح</button><button class="btn s" id="lo">خروج</button></header><div id="view"></div></main>`;
   $("#waTarget").onchange=()=>{try{localStorage.setItem("waTarget",$("#waTarget").value)}catch{}};
-  $("#menuToggle").onclick=()=>$(".side").classList.toggle("open");
-  $("#nav").onclick=e=>{if(e.target.closest("a"))$(".side").classList.remove("open")};
+  const closeSide=()=>{$(".side").classList.remove("open");$("#sideBackdrop").classList.remove("show")};
+  $("#menuToggle").onclick=()=>{$(".side").classList.toggle("open");$("#sideBackdrop").classList.toggle("show",$(".side").classList.contains("open"))};
+  $("#sideBackdrop").onclick=closeSide;
+  $("#nav").onclick=e=>{if(e.target.closest("a"))closeSide()};
   $("#th").onclick=()=>{const n=document.documentElement.dataset.t==="dark"?"light":"dark";document.documentElement.dataset.t=n;try{localStorage.t=n}catch{}};
   $("#lo").onclick=()=>signOut(auth);
   route();
